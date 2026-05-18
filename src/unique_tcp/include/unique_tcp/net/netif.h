@@ -7,6 +7,7 @@
 #include <unique_tcp/net/ipaddr.h>
 #include <unique_tcp/net/net_cfg.h>
 #include <unique_tcp/net/net_err.h>
+#include <unique_tcp/net/fixq.h>
 
 typedef struct _netif_hwaddr_t {
   uint8_t addr[NETIF_HWADDR_SIZE];

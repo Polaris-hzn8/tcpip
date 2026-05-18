@@ -2,7 +2,7 @@
 #include <unique_tcp/net/net.h>
 
 #include <unique_tcp/net/arp.h>
-#include <unique_tcp/net/dbg.h>
+#include <unique_tcp/basic/dbg.h>
 #include <unique_tcp/net/dns.h>
 #include <unique_tcp/net/ether.h>
 #include <unique_tcp/net/exmsg.h>
@@ -14,9 +14,9 @@
 #include <unique_tcp/net/raw.h>
 #include <unique_tcp/net/sock.h>
 #include <unique_tcp/net/timer.h>
-#include <unique_tcp/net/tools.h>
 #include <unique_tcp/net/udp.h>
-#include <unique_tcp/platform/net_plat.h>
+#include <unique_tcp/tools/tools.h>
+#include <unique_tcp/platform/sys_plat.h>
 
 net_err_t net_init(void) {
   dbg_info(DBG_INIT, "init net");

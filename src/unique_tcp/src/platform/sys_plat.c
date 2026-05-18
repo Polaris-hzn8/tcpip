@@ -5,9 +5,10 @@
  * @brief: 不同操作系统平台的接口
 */
 
+#include <pcap.h>
 #include <unique_tcp/platform/sys_plat.h>
 
-#if defined(SYS_PLAT_X86OS)
+#if defined(SYS_PLAT_X86OS) // x86操作系统
 #include "dev/time.h"
 #include "os_cfg.h"
 #include "dbg.h"
@@ -31,22 +32,6 @@ static sem_t sem_tbl[NET_SEM_NR];
 static mblock_t sem_mblock;
 static mutex_t mutex_tbl[NET_MUTEX_NR];
 static mblock_t mutex_mblock;
-
-void sys_time_curr(net_time_t* time) {
-  *time = sys_get_ticks();
-}
-
-int sys_time_goes(net_time_t* pre) {
-  // 获取当前时间
-  net_time_t curr = sys_get_ticks();
-
-  // 记录过去了多少毫秒
-  int diff_ms = (curr - *pre) * OS_TICK_MS;
-
-  // 记录下这次调用的时间
-  *pre = curr;
-  return diff_ms;
-}
 
 // 计数信号量相关：由具体平台实现
 sys_sem_t sys_sem_create(int init_count) {
@@ -133,8 +118,21 @@ void sys_plat_init(void) {
   mblock_init(&mutex_mblock, mutex_tbl, sizeof(mutex_t), NET_MUTEX_NR, NLOCKER_NONE);
 }
 
-// windows
-#elif defined(SYS_PLAT_WINDOWS)
+void sys_time_curr(net_time_t* time) {
+  *time = sys_get_ticks();
+}
+
+int sys_time_goes(net_time_t* pre) {
+  // 获取当前时间
+  net_time_t curr = sys_get_ticks();
+  // 记录过去了多少毫秒
+  int diff_ms = (curr - *pre) * OS_TICK_MS;
+  // 记录下这次调用的时间
+  *pre = curr;
+  return diff_ms;
+}
+
+#elif defined(SYS_PLAT_WINDOWS) // windows操作系统
 
 #include <winsock.h>
 #include <tchar.h>
@@ -171,31 +169,6 @@ int load_pcap_lib() {
 
   dll_loaded = 1;
   return 0;
-}
-
-/**
- * @brief 获取当前时间
- */
-void sys_time_curr(net_time_t* time) {
-  // https://learn.microsoft.com/zh-cn/windows/win32/api/sysinfoapi/nf-sysinfoapi-gettickcount?redirectedfrom=MSDN
-  *time = GetTickCount();  // 自系统启动以来已用过的毫秒数
-}
-
-/**
- * @brief 返回当前时间与传入的time之间时间差值, 调用完成之后，time被更新为当前时间
- *
- * 第一次调用时，返回的时间差值无效
- */
-int sys_time_goes(net_time_t* pre) {
-  // 获取当前时间
-  net_time_t curr = GetTickCount();
-
-  // 记录过去了多少毫秒
-  int diff_ms = curr - *pre;
-
-  // 记录下这次调用的时间
-  *pre = curr;
-  return diff_ms;
 }
 
 sys_sem_t sys_sem_create(int init_count) {
@@ -291,7 +264,37 @@ void sys_sleep(int ms) {
 
 void sys_plat_init(void) {}
 
-#elif defined(SYS_PLAT_LINUX) || defined(SYS_PLAT_MAC)
+ /**
+  * @brief 获取当前时间
+  * @param time 当前时间指针
+  * @return 当前时间，单位毫秒
+  * 
+  * 1.调用完成之后，time被更新为当前时间
+  * 2.首次调用，返回的时间差值无效
+  */
+void sys_time_curr(net_time_t* time) {
+  *time = GetTickCount();
+}
+
+/**
+ * @brief 返回当前时间与传入的time之间时间差值
+ * @param pre 上一次调用的时间
+ * @return 时间差值，单位毫毫秒
+ * 
+ * 1.调用完成之后，time被更新为当前时间
+ * 2.首次调用，返回的时间差值无效
+ */
+int sys_time_goes(net_time_t* pre) {
+  // 获取当前时间
+  net_time_t curr = GetTickCount();
+  // 记录过去了多少毫秒
+  int diff_ms = curr - *pre;
+  // 记录下这次调用的时间
+  *pre = curr;
+  return diff_ms;
+}
+
+#elif defined(SYS_PLAT_LINUX) || defined(SYS_PLAT_MAC) // linux或mac操作系统
 #include <netinet/in.h>
 #include <arpa/inet.h>
 #include <pthread.h>
@@ -307,31 +310,6 @@ void sys_plat_init(void) {}
 
 int load_pcap_lib(void) {
   return 0;
-}
-
-/**
- * @brief 获取当前时间
- */
-void sys_time_curr(net_time_t* time) {
-  gettimeofday(time, NULL);
-}
-
-/**
- * @brief 返回当前时间与传入的time之间时间差值, 调用完成之后，time被更新为当前时间
- *
- * 第一次调用时，返回的时间差值无效
- */
-int sys_time_goes(net_time_t* pre) {
-  // 获取当前时间
-  struct timeval curr;
-  gettimeofday(&curr, NULL);
-
-  // 记录过去了多少毫秒
-  int diff_ms = (curr.tv_sec - pre->tv_sec) * 1000 + (curr.tv_usec - pre->tv_usec) / 1000;
-
-  // 记录下这次调用的时间
-  *pre = curr;
-  return diff_ms;
 }
 
 sys_sem_t sys_sem_create(int init_count) {
@@ -494,10 +472,32 @@ sys_thread_t sys_thread_self(void) {
 
 void sys_plat_init(void) {}
 
-#endif
+/**
+ * @brief 获取当前时间
+ */
+void sys_time_curr(net_time_t* time) {
+  gettimeofday(time, NULL);
+}
 
-#if defined(NET_DRIVER_PCAP)
-#include <pcap.h>
+/**
+ * @brief 返回当前时间与传入的time之间时间差值, 调用完成之后，time被更新为当前时间
+ *
+ * 第一次调用时，返回的时间差值无效
+ */
+int sys_time_goes(net_time_t* pre) {
+  // 获取当前时间
+  struct timeval curr;
+  gettimeofday(&curr, NULL);
+
+  // 记录过去了多少毫秒
+  int diff_ms = (curr.tv_sec - pre->tv_sec) * 1000 + (curr.tv_usec - pre->tv_usec) / 1000;
+
+  // 记录下这次调用的时间
+  *pre = curr;
+  return diff_ms;
+}
+
+#endif
 
 /**
  * 根据ip地址查找本地网络接口列表，找到相应的名称
@@ -609,11 +609,11 @@ int pcap_show_list(void) {
 pcap_t* pcap_device_open(const char* ip, const uint8_t* mac_addr) {
   // 加载pcap库
   if (load_pcap_lib() < 0) {
-    fprintf(stderr, "load pcap lib error。在windows上，请课程提供的安装npcap.dll\n");
+    fprintf(stderr, "load pcap lib error or npcap.dll\n");
     return (pcap_t*)0;
   }
 
-  // 利用上层传来的ip地址，
+  // 利用上层传来的ip地址，查找对应的网络接口名称
   char name_buf[256];
   if (pcap_find_device(ip, name_buf) < 0) {
     fprintf(stderr, "pcap find error: no net card has ip: %s. \n", ip);
@@ -700,4 +700,3 @@ pcap_t* pcap_device_open(const char* ip, const uint8_t* mac_addr) {
   return pcap;
 }
 
-#endif

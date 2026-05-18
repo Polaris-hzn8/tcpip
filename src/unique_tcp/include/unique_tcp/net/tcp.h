@@ -1,7 +1,7 @@
 ﻿#ifndef TCP_H
 #define TCP_H
 
-#include <unique_tcp/net/dbg.h>
+#include <unique_tcp/basic/dbg.h>
 #include <unique_tcp/net/sock.h>
 #include <unique_tcp/net/timer.h>
 #include <unique_tcp/net/nlist.h>

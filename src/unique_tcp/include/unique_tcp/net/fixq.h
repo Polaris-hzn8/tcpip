@@ -1,8 +1,8 @@
 #ifndef FIX_H
 #define FIX_H
 
-#include <unique_tcp/net/sys.h>
 #include <unique_tcp/net/nlocker.h>
+#include <unique_tcp/platform/sys_plat.h>
 
 typedef struct _fixq_t {
   int size;

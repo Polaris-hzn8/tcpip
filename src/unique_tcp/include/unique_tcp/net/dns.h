@@ -1,13 +1,13 @@
 ﻿#ifndef DNS_H
 #define DNS_H
 
-#include <unique_tcp/net/sys.h>
 #include <unique_tcp/net/udp.h>
 #include <unique_tcp/net/nlist.h>
 #include <unique_tcp/net/exmsg.h>
 #include <unique_tcp/net/ipaddr.h>
 #include <unique_tcp/net/net_cfg.h>
 #include <unique_tcp/net/net_err.h>
+#include <unique_tcp/platform/sys_plat.h>
 
 #define DNS_PORT_DEFAULT 53
 #define DNS_QUERY_ClASS_INET 1

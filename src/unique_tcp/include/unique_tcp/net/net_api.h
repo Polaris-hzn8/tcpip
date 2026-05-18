@@ -2,7 +2,7 @@
 #define NET_API_H
 
 #include <unique_tcp/net/socket.h>
-#include <unique_tcp/net/tools.h>
+#include <unique_tcp/tools/tools.h>
 
 #define x_htons(v) swap_u16(v)
 #define x_ntohs(v) swap_u16(v)

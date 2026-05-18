@@ -2,10 +2,10 @@
 #define SOCK_H
 
 #include <stdint.h>
-#include <unique_tcp/net/sys.h>
 #include <unique_tcp/net/nlist.h>
 #include <unique_tcp/net/ipaddr.h>
 #include <unique_tcp/net/net_err.h>
+#include <unique_tcp/platform/sys_plat.h>
 
 struct _sock_t;
 struct x_sockaddr;

@@ -10,6 +10,7 @@ typedef struct _pcap_data_t {
   const uint8_t* hwaddr;
 } pcap_data_t;
 
+// 打开pcap网卡接口
 net_err_t netif_pcap_open(netif_t* netif, void* data);
 
 extern const netif_ops_t netdev_ops;

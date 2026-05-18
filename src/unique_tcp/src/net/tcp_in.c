@@ -1,9 +1,9 @@
 
-#include <unique_tcp/net/dbg.h>
-#include <unique_tcp/net/tools.h>
+#include <unique_tcp/basic/dbg.h>
+#include <unique_tcp/tools/tools.h>
 #include <unique_tcp/net/tcp_in.h>
 #include <unique_tcp/net/tcp_out.h>
-#include <unique_tcp/net/protocol.h>
+#include <unique_tcp/basic/protocol.h>
 #include <unique_tcp/net/tcp_state.h>
 
 void tcp_seg_init(tcp_seg_t* seg, pktbuf_t* buf, ipaddr_t* local, ipaddr_t* remote) {

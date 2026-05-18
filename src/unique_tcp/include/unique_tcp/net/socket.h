@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <unique_tcp/net/ipv4.h>
 #include <unique_tcp/net/sock.h>
+#include <unique_tcp/net/socket.h>
 
 #undef INADDR_ANY
 #define INADDR_ANY 0x00000000

@@ -1,10 +1,11 @@
 
 #include <pcap/pcap.h>
-#include <unique_tcp/net/dbg.h>
+#include <unique_tcp/basic/dbg.h>
 #include <unique_tcp/net/exmsg.h>
 #include <unique_tcp/net/netif.h>
+#include <unique_tcp/net/ether.h>
+#include <unique_tcp/net/netif_pcap.h>
 #include <unique_tcp/platform/sys_plat.h>
-#include <unique_tcp/platform/netif_pcap.h>
 
 void recv_thread(void* arg) {
   plat_printf("recv thread is running...\n");

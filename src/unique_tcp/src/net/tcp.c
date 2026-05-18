@@ -1,11 +1,12 @@
 
-#include <unique_tcp/net/dbg.h>
 #include <unique_tcp/net/tcp.h>
-#include <unique_tcp/net/tools.h>
+#include <unique_tcp/net/mblock.h>
 #include <unique_tcp/net/socket.h>
 #include <unique_tcp/net/tcp_out.h>
-#include <unique_tcp/net/protocol.h>
 #include <unique_tcp/net/tcp_state.h>
+#include <unique_tcp/basic/dbg.h>
+#include <unique_tcp/basic/protocol.h>
+#include <unique_tcp/tools/tools.h>
 
 static tcp_t tcp_tbl[TCP_MAX_NR];
 static mblock_t tcp_mblock;

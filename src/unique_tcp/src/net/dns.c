@@ -1,8 +1,8 @@
 ﻿
 #include <unique_tcp/net/dns.h>
-#include <unique_tcp/net/dbg.h>
+#include <unique_tcp/basic/dbg.h>
 #include <unique_tcp/net/udp.h>
-#include <unique_tcp/net/tools.h>
+#include <unique_tcp/tools/tools.h>
 #include <unique_tcp/net/timer.h>
 #include <unique_tcp/net/nlist.h>
 #include <unique_tcp/net/socket.h>

@@ -1,11 +1,12 @@
-#include <unique_tcp/net/ether.h>
 
 #include <unique_tcp/net/arp.h>
-#include <unique_tcp/net/dbg.h>
 #include <unique_tcp/net/ipv4.h>
-#include <unique_tcp/net/net_err.h>
+#include <unique_tcp/net/ether.h>
 #include <unique_tcp/net/netif.h>
-#include <unique_tcp/net/protocol.h>
+#include <unique_tcp/net/net_err.h>
+#include <unique_tcp/basic/dbg.h>
+#include <unique_tcp/basic/protocol.h>
+#include <unique_tcp/tools/tools.h>
 
 #if DBG_DISP_ENABLED(DBG_ETHER)
 static void display_ether_pkt(char* title, ether_pkt_t* pkt, int total_size) {

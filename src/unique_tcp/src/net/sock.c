@@ -1,12 +1,13 @@
 
-#include <unique_tcp/net/dbg.h>
 #include <unique_tcp/net/raw.h>
 #include <unique_tcp/net/tcp.h>
-#include <unique_tcp/net/sys.h>
 #include <unique_tcp/net/udp.h>
 #include <unique_tcp/net/sock.h>
-#include <unique_tcp/net/tools.h>
 #include <unique_tcp/net/exmsg.h>
+#include <unique_tcp/net/socket.h>
+#include <unique_tcp/basic/dbg.h>
+#include <unique_tcp/tools/tools.h>
+#include <unique_tcp/platform/sys_plat.h>
 
 #define SOCKET_MAX_NR (RAW_MAX_NR + UDP_MAX_NR + TCP_MAX_NR)
 

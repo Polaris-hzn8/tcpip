@@ -1,6 +1,6 @@
 
-#include <unique_tcp/net/dbg.h>
-#include <unique_tcp/net/sys.h>
+#include <unique_tcp/basic/dbg.h>
+#include <unique_tcp/platform/sys_plat.h>
 #include <unique_tcp/net/fixq.h>
 #include <unique_tcp/net/ipv4.h>
 #include <unique_tcp/net/exmsg.h>

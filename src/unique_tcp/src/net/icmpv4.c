@@ -1,9 +1,9 @@
 
-#include <unique_tcp/net/dbg.h>
+#include <unique_tcp/basic/dbg.h>
 #include <unique_tcp/net/raw.h>
 #include <unique_tcp/net/ipv4.h>
 #include <unique_tcp/net/icmpv4.h>
-#include <unique_tcp/net/protocol.h>
+#include <unique_tcp/basic/protocol.h>
 
 #if DBG_DISP_ENABLED(DBG_ICMPv4)
 static void display_icmp_packet(char* title, icmpv4_pkt_t* pkt) {

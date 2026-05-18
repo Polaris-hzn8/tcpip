@@ -1,12 +1,11 @@
+#include <unique_tcp/net/ipv4.h>
 #include <unique_tcp/net/netif.h>
-
-#include <unique_tcp/net/dbg.h>
 #include <unique_tcp/net/ether.h>
 #include <unique_tcp/net/exmsg.h>
-#include <unique_tcp/net/ipv4.h>
 #include <unique_tcp/net/mblock.h>
 #include <unique_tcp/net/pktbuf.h>
-#include <unique_tcp/net/protocol.h>
+#include <unique_tcp/basic/dbg.h>
+#include <unique_tcp/basic/protocol.h>
 
 static netif_t netif_buffer[NETIF_DEV_CNT];
 static mblock_t netif_mblock;
