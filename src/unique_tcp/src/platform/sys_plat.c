@@ -294,6 +294,10 @@ int sys_time_goes(net_time_t* pre) {
   return diff_ms;
 }
 
+void sys_pause() {
+  system("pause");
+}
+
 #elif defined(SYS_PLAT_LINUX) || defined(SYS_PLAT_MAC) // linux或mac操作系统
 #include <netinet/in.h>
 #include <arpa/inet.h>

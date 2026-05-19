@@ -180,5 +180,6 @@ void sys_plat_init(void);
 // 时间相关函数
 void sys_time_curr(net_time_t* time);
 int sys_time_goes(net_time_t* pre);
+void sys_pause();
 
 #endif  // SYS_PLAT_H

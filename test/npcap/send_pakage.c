@@ -1,4 +1,4 @@
-/**
+    /**
  * @author: luochenhao
  * @email: lch2022fox@163.com
  * @time: Sun 10 May 2026 18:42:15 CST
@@ -14,7 +14,7 @@ int main(void) {
   pcap_t* pcap = pcap_device_open(netdev0_phy_ip, netdev0_hwaddr);
   if (!pcap) {
     printf("pcap_device_open failed\n");
-    sys_sleep(10 * 1000);
+    sys_pause();
     return 1;
   }
   // 发送数据包
@@ -36,6 +36,6 @@ int main(void) {
   }
   // 关闭网卡
   pcap_close(pcap);
-  sys_sleep(10 * 1000);
+  sys_pause();
   return 0;
 }
