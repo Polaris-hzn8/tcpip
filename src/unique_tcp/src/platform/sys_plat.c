@@ -703,4 +703,3 @@ pcap_t* pcap_device_open(const char* ip, const uint8_t* mac_addr) {
   }
   return pcap;
 }
-

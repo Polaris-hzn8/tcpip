@@ -1,4 +1,4 @@
-    /**
+/**
  * @author: luochenhao
  * @email: lch2022fox@163.com
  * @time: Sun 10 May 2026 18:42:15 CST
@@ -6,21 +6,28 @@
  */
 
 #include <stdio.h>
+#include <string.h>
 #include <pcap/pcap.h>
 #include <unique_tcp/platform/sys_plat.h>
+#include "../common.h"
 
 int main(void) {
+  char ipaddr[1024] = {0};
+  uint8_t macaddr[6] = {0};  // MAC地址固定为6字节
+  strncpy(ipaddr, netcard8_phy_ip, sizeof(ipaddr) - 1);  // 使用strncpy更安全
+  memcpy(macaddr, netcard8_hwaddr, sizeof(macaddr));     // 字节数组必须用memcpy复制
   // 打开网卡
-  pcap_t* pcap = pcap_device_open(netdev0_phy_ip, netdev0_hwaddr);
+  pcap_t* pcap = pcap_device_open(ipaddr, macaddr);
   if (!pcap) {
-    printf("pcap_device_open failed\n");
+    plat_printf("pcap_device_open failed, ipaddr: %s\n", ipaddr);
     sys_pause();
     return 1;
   }
+  plat_printf("pcap_device_open success, ipaddr: %s\n", ipaddr);
   // 发送数据包
   while (pcap) {
     static int counter = 0;
-    static uint8_t buffer[1024] = {0};
+    static uint8_t buffer[4096] = {0};
     memset(buffer, 0, sizeof(buffer));
     plat_printf("send packet %d\n", counter++);
     // 填充数据
@@ -28,8 +35,12 @@ int main(void) {
       buffer[i] = i;
     }
     // 发送数据包
-    if (pcap_inject(pcap, buffer, sizeof(buffer)) != 0) {
-      printf("pcap_inject failed %s.\n", pcap_geterr(pcap));
+    int ret = pcap_inject(pcap, buffer, sizeof(buffer));
+    if (ret < 0) {
+      plat_printf("pcap_inject failed\n");
+      plat_printf("  return value: %d (bytes sent, negative means error)\n", ret);
+      plat_printf("  buffer size: %d bytes\n", (int)sizeof(buffer));
+      plat_printf("  error: %s\n", pcap_geterr(pcap));
       break;
     }
     sys_sleep(1000);
