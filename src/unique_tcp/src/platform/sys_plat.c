@@ -512,7 +512,7 @@ int pcap_find_device(const char* ip, char* name_buf) {
   inet_pton(AF_INET, ip, &dest_ip);
 
   // 获取所有的接口列表
-  char err_buf[PCAP_ERRBUF_SIZE];
+  char err_buf[PCAP_ERRBUF_SIZE] = {0};
   pcap_if_t* pcap_if_list = NULL;
   int err = pcap_findalldevs(&pcap_if_list, err_buf);
   if (err < 0) {
@@ -618,7 +618,7 @@ pcap_t* pcap_device_open(const char* ip, const uint8_t* mac_addr) {
   }
 
   // 利用上层传来的ip地址，查找对应的网络接口名称
-  char name_buf[256];
+  char name_buf[256] = {0};
   if (pcap_find_device(ip, name_buf) < 0) {
     fprintf(stderr, "pcap find error: no net card has ip: %s. \n", ip);
     pcap_show_list();
@@ -626,7 +626,7 @@ pcap_t* pcap_device_open(const char* ip, const uint8_t* mac_addr) {
   }
 
   // 根据名称获取ip地址、掩码等
-  char err_buf[PCAP_ERRBUF_SIZE];
+  char err_buf[PCAP_ERRBUF_SIZE] = {0};
   bpf_u_int32 mask;
   bpf_u_int32 net;
   if (pcap_lookupnet(name_buf, &net, &mask, err_buf) == -1) {

@@ -10,6 +10,7 @@
 // #include <stdlib.h>
 #include <stdint.h>
 
+static const char loopback_ip[] = "127.0.0.1";
 // 系统硬件配置 不同网卡配置，共2块网卡
 //////////////////////////////////////////////////////////////////
 // static const char netdev0_ip[] = "192.168.74.2";

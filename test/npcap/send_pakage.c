@@ -14,8 +14,8 @@
 int main(void) {
   char ipaddr[1024] = {0};
   uint8_t macaddr[6] = {0};  // MAC地址固定为6字节
-  strncpy(ipaddr, netcard8_phy_ip, sizeof(ipaddr) - 1);  // 使用strncpy更安全
-  memcpy(macaddr, netcard8_hwaddr, sizeof(macaddr));     // 字节数组必须用memcpy复制
+  strncpy(ipaddr, netcard8_phy_ip, sizeof(ipaddr) - 1);
+  memcpy(macaddr, netcard8_hwaddr, sizeof(macaddr));
   // 打开网卡
   pcap_t* pcap = pcap_device_open(ipaddr, macaddr);
   if (!pcap) {
@@ -27,12 +27,13 @@ int main(void) {
   // 发送数据包
   while (pcap) {
     static int counter = 0;
-    static uint8_t buffer[4096] = {0};
-    memset(buffer, 0, sizeof(buffer));
     plat_printf("send packet %d\n", counter++);
     // 填充数据
+    static char buffer[1024] = {0};
+    memset(buffer, 0, sizeof(buffer));
     for (int i = 0; i < sizeof(buffer); i++) {
-      buffer[i] = i;
+      // buffer[i] = 'c';
+      buffer[i] = i + 1;
     }
     // 发送数据包
     int ret = pcap_inject(pcap, buffer, sizeof(buffer));
