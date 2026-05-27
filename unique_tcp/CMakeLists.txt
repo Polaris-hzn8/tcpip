@@ -4,7 +4,7 @@ add_library(unique_tcp SHARED ${SOURCE_CODE})
 
 target_include_directories(unique_tcp PUBLIC
   "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
-  "$<BUILD_INTERFACE:${UniqueTCP_NPCAP_ROOT}/Include>"
+  "$<BUILD_INTERFACE:${NPCAP_ROOT}/Include>"
 )
 
 target_compile_definitions(unique_tcp PUBLIC NET_DRIVER_PCAP)
@@ -17,9 +17,9 @@ if(WIN32)
     target_link_options(unique_tcp PRIVATE /EXPORT:netdev_ops)
   endif()
   if(CMAKE_SIZEOF_VOID_P EQUAL 8)
-    target_link_directories(unique_tcp PUBLIC "${UniqueTCP_NPCAP_ROOT}/Lib/x64")
+    target_link_directories(unique_tcp PUBLIC "${NPCAP_ROOT}/Lib/x64")
   else()
-    target_link_directories(unique_tcp PUBLIC "${UniqueTCP_NPCAP_ROOT}/Lib")
+    target_link_directories(unique_tcp PUBLIC "${NPCAP_ROOT}/Lib")
   endif()
   target_link_libraries(unique_tcp PUBLIC wpcap Packet Ws2_32)
 else()

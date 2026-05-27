@@ -5,10 +5,16 @@ project(UniqueTCP C)
 set(CMAKE_C_STANDARD 99)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 
-if(NOT DEFINED UniqueTCP_NPCAP_ROOT)
-  set(UniqueTCP_NPCAP_ROOT "${CMAKE_SOURCE_DIR}/npcap")
+if(NOT DEFINED NPCAP_ROOT)
+  set(NPCAP_ROOT "${CMAKE_SOURCE_DIR}/npcap")
 endif()
 
-add_subdirectory(src/unique_tcp)
-add_subdirectory(src/apps)
-add_subdirectory(test)
+if(NOT DEFINED UniqueTCP_ROOT)
+  set(UniqueTCP_ROOT "${CMAKE_SOURCE_DIR}/unique_tcp")
+endif()
+
+add_subdirectory(apps)
+add_subdirectory(unique_tcp)
+
+add_subdirectory(test/test_npcap_send)
+add_subdirectory(test/test_npcap_receive)
