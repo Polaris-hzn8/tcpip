@@ -1,7 +1,9 @@
+
 #include <WinSock2.h>
 
-#include "net_api.h"
-#include "sys_plat.h"
+#include <unique_tcp/net/net_api.h>
+#include <unique_tcp/platform/sys_plat.h>
+
 #include "tcp_echo_server.h"
 
 void udp_echo_server(void* arg) {

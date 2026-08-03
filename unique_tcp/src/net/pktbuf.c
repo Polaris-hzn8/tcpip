@@ -3,7 +3,7 @@
 #include <unique_tcp/net/pktbuf.h>
 #include <unique_tcp/net/mblock.h>
 #include <unique_tcp/net/nlocker.h>
-#include <unique_tcp/tools/tools.h>
+#include <unique_tcp/basic/tools.h>
 #include <unique_tcp/platform/sys_plat.h>
 
 static nlocker_t locker;

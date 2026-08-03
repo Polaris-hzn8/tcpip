@@ -15,7 +15,7 @@
 #include <unique_tcp/net/sock.h>
 #include <unique_tcp/net/timer.h>
 #include <unique_tcp/net/udp.h>
-#include <unique_tcp/tools/tools.h>
+#include <unique_tcp/basic/tools.h>
 #include <unique_tcp/platform/sys_plat.h>
 
 net_err_t net_init(void) {

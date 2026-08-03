@@ -1,21 +1,25 @@
 #include <stdio.h>
 
-#include "dbg.h"
+#include <unique_tcp/net/net.h>
+#include <unique_tcp/net/ipv4.h>
+#include <unique_tcp/net/netif.h>
+#include <unique_tcp/net/nlist.h>
+#include <unique_tcp/net/mblock.h>
+#include <unique_tcp/net/exmsg.h>
+#include <unique_tcp/net/timer.h>
+#include <unique_tcp/net/pktbuf.h>
+#include <unique_tcp/net/netif_pcap.h>
+#include <unique_tcp/basic/dbg.h>
+#include <unique_tcp/basic/tools.h>
+#include <unique_tcp/platform/sys_plat.h>
+
+#include "ping/ping.h"
 #include "echo/tcp_echo_client.h"
 #include "echo/tcp_echo_server.h"
 #include "echo/udp_echo_client.h"
 #include "echo/udp_echo_server.h"
-#include "exmsg.h"
-#include "ipv4.h"
-#include "mblock.h"
-#include "net.h"
-#include "netif.h"
-#include "nlist.h"
-#include "ping/ping.h"
-#include "pktbuf.h"
-#include "sys_plat.h"
-#include "timer.h"
-#include "tools.h"
+
+#include "../common.h"
 
 static sys_sem_t sem;
 static sys_mutex_t mutex;
@@ -79,9 +83,7 @@ void thread2_entry(void* arg) {
   }
 }
 
-#include "netif_pcap.h"
-
-pcap_data_t netdev0_data = {.ip = netdev0_phy_ip, .hwaddr = netdev0_hwaddr};
+pcap_data_t netdev0_data = {.ip = netcard1_phy_ip, .hwaddr = netcard1_hwaddr};
 
 net_err_t netdev_init(void) {
   netif_t* netif = netif_open("netif 0", (netif_ops_t*)&netdev_ops, &netdev0_data);
@@ -91,9 +93,9 @@ net_err_t netdev_init(void) {
   }
 
   ipaddr_t ip, mask, gw;
-  ipaddr_from_str(&ip, netdev0_ip);
-  ipaddr_from_str(&mask, netdev0_mask);
-  ipaddr_from_str(&gw, netdev0_gw);
+  ipaddr_from_str(&ip, netcard1_phy_ip);
+  ipaddr_from_str(&mask, netcard1_mask);
+  //ipaddr_from_str(&gw, netdev0_gw);
 
   netif_set_addr(netif, &ip, &mask, &gw);
   netif_set_active(netif);
@@ -376,7 +378,7 @@ int main(int argc, char** argv) {
 
   // udp_echo_client_start(friend0_ip, 1000);
   // udp_echo_server_start(2000);
-  tcp_echo_client_start(friend0_ip, 1000);
+  //tcp_echo_client_start(friend0_ip, 1000);
   // tcp_echo_server_start(1000);
   // download("hello.txt", 1000);
 

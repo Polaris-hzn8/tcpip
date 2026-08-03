@@ -1,10 +1,11 @@
-#include "ping.h"
 
-#include <WinSock2.h>
 #include <time.h>
+#include <WinSock2.h>
 
-#include "net_api.h"
-#include "sys_plat.h"
+#include <unique_tcp/net/net_api.h>
+#include <unique_tcp/platform/sys_plat.h>
+
+#include "ping.h"
 
 static uint16_t x_checksum_16(void* buf, uint16_t len) {
   uint16_t* curr_buf = (uint16_t*)buf;

@@ -1,14 +1,14 @@
 ﻿
 #include <unique_tcp/net/dns.h>
-#include <unique_tcp/basic/dbg.h>
 #include <unique_tcp/net/udp.h>
-#include <unique_tcp/tools/tools.h>
 #include <unique_tcp/net/timer.h>
 #include <unique_tcp/net/nlist.h>
 #include <unique_tcp/net/socket.h>
 #include <unique_tcp/net/mblock.h>
 #include <unique_tcp/net/net_api.h>
 #include <unique_tcp/net/net_cfg.h>
+#include <unique_tcp/basic/dbg.h>
+#include <unique_tcp/basic/tools.h>
 
 static net_timer_t entry_update_timer;
 static dns_entry_t dns_entry_tbl[DNS_ENTRY_SIZE];

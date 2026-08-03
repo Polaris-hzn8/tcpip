@@ -1,6 +1,6 @@
 
 #include <unique_tcp/basic/dbg.h>
-#include <unique_tcp/tools/tools.h>
+#include <unique_tcp/basic/tools.h>
 #include <unique_tcp/net/net_err.h>
 
 static int is_little_endian(void) {

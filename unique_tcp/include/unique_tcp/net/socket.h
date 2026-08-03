@@ -1,5 +1,5 @@
-#ifndef SOCKET_H
-#define SOCKET_H
+#ifndef _SOCKET_H_
+#define _SOCKET_H_
 
 #include <stdint.h>
 #include <unique_tcp/net/ipv4.h>
@@ -115,4 +115,4 @@ typedef struct _hostent_extra_t {
 int x_gethostbyname_r(
   const char* name, struct x_hostent* ret, char* buf, size_t len, struct x_hostent** result, int* err);
 
-#endif
+#endif // _SOCKET_H_

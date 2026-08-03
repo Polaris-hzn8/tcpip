@@ -13,8 +13,8 @@ if(NOT DEFINED UniqueTCP_ROOT)
   set(UniqueTCP_ROOT "${CMAKE_SOURCE_DIR}/unique_tcp")
 endif()
 
-add_subdirectory(apps)
 add_subdirectory(unique_tcp)
 
+add_subdirectory(test/test_apps)
 add_subdirectory(test/test_npcap_send)
 add_subdirectory(test/test_npcap_receive)

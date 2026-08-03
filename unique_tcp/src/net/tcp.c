@@ -5,8 +5,8 @@
 #include <unique_tcp/net/tcp_out.h>
 #include <unique_tcp/net/tcp_state.h>
 #include <unique_tcp/basic/dbg.h>
+#include <unique_tcp/basic/tools.h>
 #include <unique_tcp/basic/protocol.h>
-#include <unique_tcp/tools/tools.h>
 
 static tcp_t tcp_tbl[TCP_MAX_NR];
 static mblock_t tcp_mblock;

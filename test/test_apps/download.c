@@ -1,12 +1,15 @@
-#include <WinSock2.h>
+
 #include <stdio.h>
 #include <string.h>
+#include <WinSock2.h>
 
-#include "net_api.h"
-#include "net_plat.h"
+#include <unique_tcp/net/net_api.h>
+#include <unique_tcp/net/net_plat.h>
+
+#include "../common.h"
 
 void download(const char* filename, int port) {
-  printf("try to download %s from %s: %d\n", filename, friend0_ip, port);
+  //printf("try to download %s from %s: %d\n", filename, friend0_ip, port);
   int sockfd = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
 
   if (sockfd < 0) {
@@ -22,7 +25,7 @@ void download(const char* filename, int port) {
   struct sockaddr_in server_addr;
   plat_memset(&server_addr, 0, sizeof(server_addr));
   server_addr.sin_family = AF_INET;
-  server_addr.sin_addr.s_addr = inet_addr(friend0_ip);
+  //server_addr.sin_addr.s_addr = inet_addr(friend0_ip);
   server_addr.sin_port = htons(port);
   if (connect(sockfd, (const struct sockaddr*)&server_addr, sizeof(server_addr)) < 0) {
     plat_printf("connect error\n");

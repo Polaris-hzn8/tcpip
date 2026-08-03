@@ -443,6 +443,7 @@ FodyWeavers.xsd
 # cmake
 bin/
 build/
+build_bak/
 
 # vscode_folders
 .vscode/

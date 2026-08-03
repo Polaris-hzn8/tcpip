@@ -1,9 +1,10 @@
-#include "tcp_echo_client.h"
 
 #include <WinSock2.h>
 
-#include "net_api.h"
-#include "sys_plat.h"
+#include <unique_tcp/net/net_api.h>
+#include <unique_tcp/platform/sys_plat.h>
+
+#include "tcp_echo_client.h"
 
 int tcp_echo_client_start(const char* ip, int port) {
   plat_printf("tcp echo client, ip: %s, port: %d\n", ip, port);

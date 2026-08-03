@@ -1,8 +1,8 @@
 
-#include <unique_tcp/tools/tools.h>
 #include <unique_tcp/net/tcp_in.h>
 #include <unique_tcp/net/tcp_out.h>
 #include <unique_tcp/net/tcp_state.h>
+#include <unique_tcp/basic/tools.h>
 
 const char* tcp_state_name(tcp_state_t state) {
   static const char* state_name[] = {
