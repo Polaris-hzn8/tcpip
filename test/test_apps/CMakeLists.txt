@@ -9,7 +9,7 @@ add_executable(test_apps
 )
 
 # 设置输出目录
-set_target_properties(test_npcap_receive PROPERTIES
+set_target_properties(test_apps PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/output
 )
 
