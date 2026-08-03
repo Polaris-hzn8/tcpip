@@ -3,12 +3,12 @@
  * @email: lch2022fox@163.com
  * @time: Sun 17 May 2026 13:20:40 CST
  * @brief: 不同操作系统平台的接口
-*/
+ */
 
 #include <pcap.h>
 #include <unique_tcp/platform/sys_plat.h>
 
-#if defined(SYS_PLAT_X86OS) // x86操作系统
+#if defined(SYS_PLAT_X86OS)  // x86操作系统
 #include "dev/time.h"
 #include "os_cfg.h"
 #include "dbg.h"
@@ -132,7 +132,7 @@ int sys_time_goes(net_time_t* pre) {
   return diff_ms;
 }
 
-#elif defined(SYS_PLAT_WINDOWS) // windows操作系统
+#elif defined(SYS_PLAT_WINDOWS)  // windows操作系统
 
 #include <winsock.h>
 #include <tchar.h>
@@ -264,14 +264,14 @@ void sys_sleep(int ms) {
 
 void sys_plat_init(void) {}
 
- /**
-  * @brief 获取当前时间
-  * @param time 当前时间指针
-  * @return 当前时间，单位毫秒
-  * 
-  * 1.调用完成之后，time被更新为当前时间
-  * 2.首次调用，返回的时间差值无效
-  */
+/**
+ * @brief 获取当前时间
+ * @param time 当前时间指针
+ * @return 当前时间，单位毫秒
+ *
+ * 1.调用完成之后，time被更新为当前时间
+ * 2.首次调用，返回的时间差值无效
+ */
 void sys_time_curr(net_time_t* time) {
   *time = GetTickCount();
 }
@@ -280,7 +280,7 @@ void sys_time_curr(net_time_t* time) {
  * @brief 返回当前时间与传入的time之间时间差值
  * @param pre 上一次调用的时间
  * @return 时间差值，单位毫毫秒
- * 
+ *
  * 1.调用完成之后，time被更新为当前时间
  * 2.首次调用，返回的时间差值无效
  */
@@ -298,7 +298,7 @@ void sys_pause() {
   system("pause");
 }
 
-#elif defined(SYS_PLAT_LINUX) || defined(SYS_PLAT_MAC) // linux或mac操作系统
+#elif defined(SYS_PLAT_LINUX) || defined(SYS_PLAT_MAC)  // linux或mac操作系统
 #include <netinet/in.h>
 #include <arpa/inet.h>
 #include <pthread.h>

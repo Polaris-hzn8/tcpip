@@ -3,7 +3,7 @@
  * @email: lch2022fox@163.com
  * @time: Sat 23 May 2026 21:01:03 CST
  * @brief: 公共头文件
-*/
+ */
 
 // #include <time.h>
 // #include <stdio.h>
@@ -39,11 +39,10 @@ static const uint8_t netcard_wifi_hwaddr[] = {0x98, 0xBD, 0x80, 0xAA, 0xE3, 0x7B
 // static const char netdev0_mask[] = "255.255.255.0";
 // static const uint8_t netdev0_hwaddr[] = {0x00, 0x50, 0x56, 0xc0, 0x00, 0x11};
 //////////////////////////////////////////////////////////////////
-//static const char netdev1_ip[] = "10.0.2.200";
-//static const char netdev1_gw[] = "10.0.2.2";
-//static const char netdev1_phy_ip[] = "192.168.254.1";
-//static const char friend1_ip[] = "10.0.2.2";
-//static const char netdev1_mask[] = "255.255.255.0";
-//static const uint8_t netdev1_hwaddr[] = {0x00, 0x50, 0x56, 0xc0, 0x00, 0x22};
+// static const char netdev1_ip[] = "10.0.2.200";
+// static const char netdev1_gw[] = "10.0.2.2";
+// static const char netdev1_phy_ip[] = "192.168.254.1";
+// static const char friend1_ip[] = "10.0.2.2";
+// static const char netdev1_mask[] = "255.255.255.0";
+// static const uint8_t netdev1_hwaddr[] = {0x00, 0x50, 0x56, 0xc0, 0x00, 0x22};
 //////////////////////////////////////////////////////////////////
-

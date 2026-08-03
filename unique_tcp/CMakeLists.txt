@@ -2,6 +2,12 @@ file(GLOB_RECURSE SOURCE_CODE CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src
 
 add_library(unique_tcp SHARED ${SOURCE_CODE})
 
+# 设置输出目录
+set_target_properties(unique_tcp PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/output
+    LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/output
+)
+
 target_include_directories(unique_tcp PUBLIC
   "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
   "$<BUILD_INTERFACE:${NPCAP_ROOT}/Include>"

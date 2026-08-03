@@ -9,10 +9,11 @@ from pathlib import Path
 
 # 需要格式化的目录和文件
 FORMAT_DIRS = (
-    "src",
+    "unique_tcp",
+    "apps",
     "test")
 EXTRA_FILES = (
-    "version_info.h")
+    "")
 
 # 需要格式化的文件后缀
 SOURCE_SUFFIXES = {".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx", ".inl"}
