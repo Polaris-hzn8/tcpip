@@ -11,11 +11,19 @@
 #include <unique_tcp/platform/sys_plat.h>
 #include "../common.h"
 
-int main(void) {
+/*
+利用npcap操作网卡发送数据包
+1. 打开网卡：pcap_device_open
+2. 循环发送数据包：pcap_inject
+3. 关闭网卡：pcap_close
+*/
+
+int main() {
   char ipaddr[1024] = {0};
   uint8_t macaddr[6] = {0};  // MAC地址固定为6字节
   strncpy(ipaddr, netcard8_phy_ip, sizeof(ipaddr) - 1);
   memcpy(macaddr, netcard8_hwaddr, sizeof(macaddr));
+
   // 打开网卡
   pcap_t* pcap = pcap_device_open(ipaddr, macaddr);
   if (!pcap) {
@@ -33,6 +41,7 @@ int main(void) {
     char buffer[64] = {0};
     memset(buffer, 0, sizeof(buffer));
     snprintf(buffer, sizeof(buffer), "hello world %d", counter + 1);
+
     // 获取实际数据长度
     size_t data_len = strlen(buffer);
 
@@ -46,9 +55,11 @@ int main(void) {
       break;
     }
     counter++;
-    plat_printf("send packet %d: %s\n", counter, buffer);
+    plat_printf("send packet[%d]: buffer[%s], data_len[%d], ret[%d]\n",
+        counter, buffer, data_len, ret);
     sys_sleep(1000);
   }
+
   // 关闭网卡
   pcap_close(pcap);
   sys_pause();

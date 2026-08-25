@@ -134,10 +134,10 @@ int sys_time_goes(net_time_t* pre) {
 
 #elif defined(SYS_PLAT_WINDOWS)  // windows操作系统
 
-#include <winsock.h>
-#include <tchar.h>
-#include <time.h>
 #include "pcap.h"
+#include <time.h>
+#include <tchar.h>
+#include <winsock.h>
 
 #pragma comment(lib, "ws2_32.lib")  // 加载win32的网络库
 
@@ -503,9 +503,10 @@ int sys_time_goes(net_time_t* pre) {
 
 #endif
 
-/**
- * 根据ip地址查找本地网络接口列表，找到相应的名称
- */
+/// @brief 根据ip地址查找对应的网络接口名称
+/// @param ip 待查找的ip地址
+/// @param name_buf 查找到的网络接口名称
+/// @return 0表示成功，-1表示失败
 int pcap_find_device(const char* ip, char* name_buf) {
   struct in_addr dest_ip;
 
@@ -549,10 +550,9 @@ int pcap_find_device(const char* ip, char* name_buf) {
   return -1;
 }
 
-/*
- * 显示所有的网络接口列表，在出错时被调用
- */
-int pcap_show_list(void) {
+/// @brief 显示所有的网络接口列表
+/// @return 0表示成功，-1表示失败
+int pcap_show_list() {
   char err_buf[PCAP_ERRBUF_SIZE];
   pcap_if_t* pcapif_list = NULL;
   int count = 0;
@@ -575,7 +575,7 @@ int pcap_show_list(void) {
 
     // 显示ipv4地址
     for (struct pcap_addr* pcap_addr = item->addresses; pcap_addr != NULL; pcap_addr = pcap_addr->next) {
-      char str[INET_ADDRSTRLEN];
+      char str[INET_ADDRSTRLEN] = {0};
       struct sockaddr_in* ip_addr;
 
       struct sockaddr* sockaddr = pcap_addr->addr;
@@ -607,9 +607,10 @@ int pcap_show_list(void) {
   return 0;
 }
 
-/**
- * 打开pcap设备接口
- */
+/// @brief 打开pcap设备接口
+/// @param ip 待查找的ip地址
+/// @param mac_addr 待查找的mac地址
+/// @return pcap_t* 打开的pcap设备指针
 pcap_t* pcap_device_open(const char* ip, const uint8_t* mac_addr) {
   // 加载pcap库
   if (load_pcap_lib() < 0) {
@@ -644,16 +645,22 @@ pcap_t* pcap_device_open(const char* ip, const uint8_t* mac_addr) {
     return (pcap_t*)0;
   }
 
+  // 设置捕获数据包的长度为65536字节
+  // 1. 0表示捕获所有数据包
+  // 2. 65536表示捕获所有数据包，包括IP头
+  // 3. 其他值表示捕获指定长度的数据包
   if (pcap_set_snaplen(pcap, 65536) != 0) {
     fprintf(stderr, "pcap_open: set none block failed: %s\n", pcap_geterr(pcap));
     return (pcap_t*)0;
   }
 
+  // 设置为混杂模式
   if (pcap_set_promisc(pcap, 1) != 0) {
     fprintf(stderr, "pcap_open: set none block failed: %s\n", pcap_geterr(pcap));
     return (pcap_t*)0;
   }
 
+  // 设置超时时间为0，表示不等待数据包
   if (pcap_set_timeout(pcap, 0) != 0) {
     fprintf(stderr, "pcap_open: set none block failed: %s\n", pcap_geterr(pcap));
     return (pcap_t*)0;
@@ -665,11 +672,13 @@ pcap_t* pcap_device_open(const char* ip, const uint8_t* mac_addr) {
     return (pcap_t*)0;
   }
 
+  // 激活设备
   if (pcap_activate(pcap) != 0) {
     fprintf(stderr, "pcap_open: active failed: %s\n", pcap_geterr(pcap));
     return (pcap_t*)0;
   }
 
+  // 非阻塞模式读取，程序中使用查询的方式读
   if (pcap_setnonblock(pcap, 0, err_buf) != 0) {
     fprintf(stderr, "pcap_open: set none block failed: %s\n", pcap_geterr(pcap));
     return (pcap_t*)0;
@@ -693,10 +702,14 @@ pcap_t* pcap_device_open(const char* ip, const uint8_t* mac_addr) {
     mac_addr[3],
     mac_addr[4],
     mac_addr[5]);
+  // 编译过滤器
+  // 1. 0表示不使用优化
+  // 2. 1表示使用优化
   if (pcap_compile(pcap, &fp, filter_exp, 0, net) == -1) {
     printf("pcap_open: couldn't parse filter %s: %s\n", filter_exp, pcap_geterr(pcap));
     return (pcap_t*)0;
   }
+  // 设置过滤器
   if (pcap_setfilter(pcap, &fp) == -1) {
     printf("pcap_open: couldn't install filter %s: %s\n", filter_exp, pcap_geterr(pcap));
     return (pcap_t*)0;
